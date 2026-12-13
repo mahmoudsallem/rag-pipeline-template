@@ -31,6 +31,16 @@ question ─► hybrid retriever (dense + BM25) ─► reranker ─► LLM (grou
 - **Eval before tuning**: a small golden set (50–200 Q/A pairs) measuring
   recall@k and answer faithfulness beats eyeballing demos.
 
+## Status: reference skeleton with explicit seams
+
+Implemented and tested: structure-aware chunking, Reciprocal Rank Fusion,
+the /ask endpoint shape with citations and a low-confidence refusal path,
+ingestion loading/chunking, pgvector Compose service.
+Seams you wire yourself (marked `NotImplementedError` with guidance):
+embedding + vector-store upsert, dense/BM25 search, cross-encoder rerank
+(the shipped `rerank()` keeps fused order), and the LLM call. The quick
+start below runs once those seams are wired to your providers.
+
 ## Quick start
 
 ```bash
